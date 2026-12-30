@@ -8,13 +8,10 @@ local LM Studio server with a bundled system prompt.
 
 import base64
 import hashlib
-import json
 import math
 import os
 import re
 import time
-import urllib.error
-import urllib.request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROMPTS_DIR = os.path.join(BASE_DIR, "prompts")
@@ -293,7 +290,32 @@ class _LMStudioLLMPromptBase:
                             "explicitly and concretely, matching that "
                             "ethnicity, in the prompt.")
 
-        payload = {
+        # LM Studio exposes an OpenAI-compatible API, so talk to it through
+        # the official openai SDK (declared as a dependency). The import is
+        # lazy so that a missing SDK only affects this node, not the whole
+        # pack. api_key is always passed explicitly (a placeholder when the
+        # user left it empty, which LM Studio accepts) so the SDK never
+        # falls back to reading environment variables.
+        try:
+            import openai
+        except ImportError:
+            print("[GRTec LM Studio LLM] The 'openai' package is not "
+                  "installed. Install it into ComfyUI's Python environment "
+                  "(pip install openai), or install this pack through "
+                  "ComfyUI-Manager so dependencies are installed for you.")
+            raise
+
+        base_url = server_url.rstrip("/")
+        if not base_url.endswith("/v1"):
+            base_url += "/v1"
+
+        client = openai.OpenAI(
+            base_url=base_url,
+            api_key=api_key or "lm-studio",
+            timeout=timeout,
+            max_retries=0,
+        )
+        request = {
             "model": model,
             "messages": [
                 {"role": "system", "content": system_prompt},
@@ -303,40 +325,31 @@ class _LMStudioLLMPromptBase:
             "max_tokens": max_tokens,
         }
         if seed >= 0:
-            payload["seed"] = seed
+            request["seed"] = seed
 
-        url = server_url.rstrip("/") + "/v1/chat/completions"
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json",
-                     **({"Authorization": f"Bearer {api_key}"}
-                        if api_key else {})},
-        )
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                data = json.load(resp)
-        except urllib.error.HTTPError as e:
+            response = client.chat.completions.create(**request)
+        except openai.APITimeoutError:
+            print("[GRTec LM Studio LLM] LM Studio request timed out. "
+                  "Increase the timeout or check the model loading state.")
+            raise
+        except openai.APIStatusError as e:
             body = ""
             try:
-                body = e.read().decode("utf-8", "replace")[:500]
+                body = e.response.text[:500]
             except Exception:
                 pass
             print(f"[GRTec LM Studio LLM] Request to LM Studio failed: "
                   f"{e}. {body}")
             raise
-        except urllib.error.URLError as e:
+        except openai.APIConnectionError as e:
             print(f"[GRTec LM Studio LLM] Request to LM Studio failed: {e}. "
                   "Check that LM Studio is running, its server is started, "
                   "the model is loaded, and the API key is set if LM Studio "
                   "requires one.")
             raise
-        except TimeoutError:
-            print("[GRTec LM Studio LLM] LM Studio request timed out. "
-                  "Increase the timeout or check the model loading state.")
-            raise
 
-        text = data["choices"][0]["message"]["content"]
+        text = response.choices[0].message.content or ""
         text = _clean_output(text)
 
 

@@ -113,6 +113,13 @@ own licences)
 
 ## Changelog
 
+### 0.3.1 (2026-12-30)
+
+- LM Studio LLM Prompt now talks to LM Studio through the official
+  `openai` SDK (LM Studio's API is OpenAI-compatible) instead of raw
+  HTTP calls; node inputs, outputs, and behavior are unchanged.
+  `openai` is declared as a dependency
+
 ### 0.3.0 (2026-12-30)
 
 - Added Text Join: five text blocks joined into one prompt, with a
@@ -197,6 +204,12 @@ and bundled system prompts.
 - LM Studio with its local server started (default `http://localhost:1234`)
 - Recommended model: `gemma-4-26b-a4b-it-ultra-uncensored-heretic-i1`.
   Other models are not guaranteed to work.
+
+Network use: these nodes send the system prompt and your instruction to
+the LM Studio server you configure in `server_url` (default
+`http://localhost:1234`), through the official `openai` SDK, and receive
+the generated prompt. If you set `api_key`, it is sent only to that
+server. The pack downloads no code or models and contacts no other host.
 
 ## Inputs
 
