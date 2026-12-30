@@ -113,6 +113,11 @@ own licences)
 
 ## Changelog
 
+### 0.3.2 (2026-12-30)
+
+- Removed the `api_key` input from LM Studio LLM Prompt; LM Studio's
+  local server does not need one
+
 ### 0.3.1 (2026-12-30)
 
 - LM Studio LLM Prompt now talks to LM Studio through the official
@@ -208,8 +213,8 @@ and bundled system prompts.
 Network use: these nodes send the system prompt and your instruction to
 the LM Studio server you configure in `server_url` (default
 `http://localhost:1234`), through the official `openai` SDK, and receive
-the generated prompt. If you set `api_key`, it is sent only to that
-server. The pack downloads no code or models and contacts no other host.
+the generated prompt. The pack downloads no code or models and contacts
+no other host.
 
 ## Inputs
 
@@ -226,8 +231,6 @@ server. The pack downloads no code or models and contacts no other host.
 - `megapixels` / `aspect_ratio` — target resolution; `auto` lets the model
   choose the aspect ratio from the composition
 - `server_url`, `temperature`, `max_tokens`, `timeout`
-- `api_key` — only if your LM Studio server requires one. Note that it is
-  saved inside the workflow file, so do not share workflows containing it.
 
 ## Outputs
 

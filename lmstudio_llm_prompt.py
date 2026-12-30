@@ -251,7 +251,6 @@ class _LMStudioLLMPromptBase:
                 "max_tokens": ("INT", {"default": 2048, "min": 64,
                                         "max": 16384}),
                 "timeout": ("INT", {"default": 300, "min": 10, "max": 3600}),
-                "api_key": ("STRING", {"default": ""}),
         }
         if cls.HAS_RACE:
             items = list(required.items())
@@ -272,7 +271,7 @@ class _LMStudioLLMPromptBase:
 
     def generate(self, user_input, model, nsfw_safeguard,
                  system_prompt_version, seed, megapixels, aspect_ratio,
-                 server_url, temperature, max_tokens, timeout, api_key="",
+                 server_url, temperature, max_tokens, timeout,
                  race="Unspecified"):
         system_prompt = _load_system_prompt(self.KIND, system_prompt_version)
         if nsfw_safeguard:
@@ -293,9 +292,9 @@ class _LMStudioLLMPromptBase:
         # LM Studio exposes an OpenAI-compatible API, so talk to it through
         # the official openai SDK (declared as a dependency). The import is
         # lazy so that a missing SDK only affects this node, not the whole
-        # pack. api_key is always passed explicitly (a placeholder when the
-        # user left it empty, which LM Studio accepts) so the SDK never
-        # falls back to reading environment variables.
+        # pack. A placeholder api_key is passed explicitly (LM Studio
+        # accepts it) so the SDK never falls back to reading environment
+        # variables.
         try:
             import openai
         except ImportError:
@@ -311,7 +310,7 @@ class _LMStudioLLMPromptBase:
 
         client = openai.OpenAI(
             base_url=base_url,
-            api_key=api_key or "lm-studio",
+            api_key="lm-studio",
             timeout=timeout,
             max_retries=0,
         )
@@ -345,8 +344,7 @@ class _LMStudioLLMPromptBase:
         except openai.APIConnectionError as e:
             print(f"[GRTec LM Studio LLM] Request to LM Studio failed: {e}. "
                   "Check that LM Studio is running, its server is started, "
-                  "the model is loaded, and the API key is set if LM Studio "
-                  "requires one.")
+                  "the model is loaded.")
             raise
 
         text = response.choices[0].message.content or ""
