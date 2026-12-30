@@ -112,6 +112,11 @@ own licences)
 
 ## Changelog
 
+### 0.2.1 (2026-12-30)
+
+- Sequential Prompt: `loop` now repeats from the first line instead of
+  `start_line`, and `reset` only triggers when switched on
+
 ### 0.2.0 (2026-12-30)
 
 - Sequential Prompt: added `start_line` (INT, 1-based) to choose
@@ -222,7 +227,8 @@ Sample workflows and models: see the GRTec page on Civitai.
 Type one prompt per line. Each run outputs the next line, with its index.
 `start_line` (1-based) sets which line the sequence starts from; changing
 it jumps to that line on the next run. Enable `loop` to repeat from
-`start_line`, or `reset` to go back to `start_line`.
+the first line after the last one. Switch `reset` on to jump back to
+`start_line`.
 
 ## License
 
