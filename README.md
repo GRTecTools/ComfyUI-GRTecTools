@@ -112,6 +112,11 @@ own licences)
 
 ## Changelog
 
+### 0.2.0 (2026-12-30)
+
+- Sequential Prompt: added `start_line` (INT, 1-based) to choose
+  which line the sequence starts from
+
 ### 0.1.2 (2026-12-30)
 
 - Fixed the Installation clone URL to point to this repository
@@ -215,7 +220,9 @@ Sample workflows and models: see the GRTec page on Civitai.
 ## Sequential Prompt
 
 Type one prompt per line. Each run outputs the next line, with its index.
-Enable `loop` to repeat from the start, or `reset` to go back to the first line.
+`start_line` (1-based) sets which line the sequence starts from; changing
+it jumps to that line on the next run. Enable `loop` to repeat from
+`start_line`, or `reset` to go back to `start_line`.
 
 ## License
 
