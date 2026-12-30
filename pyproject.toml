@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-grtectools"
-version = "0.2.1"
-description = "GRTec nodes for ComfyUI: automatic mosaic, LM Studio LLM prompt generation, and sequential prompts"
+version = "0.3.0"
+description = "GRTec nodes for ComfyUI: automatic mosaic, LM Studio LLM prompt generation, sequential prompts, and text joining"
 license = { text = "AGPL-3.0-or-later" }
 dependencies = ["ultralytics"]
 

@@ -5,6 +5,7 @@ GRTec nodes for ComfyUI.
 - **Genital Mosaic 2D / 3D** — automatic mosaic with any YOLO model
 - **LM Studio LLM Prompt 2D / 3D** — Krea 2 prompts from a short instruction via local LM Studio
 - **Sequential Prompt** — output prompts one line at a time
+- **Text Join** — join five text blocks into one prompt
 
 ## Mosaic
 
@@ -111,6 +112,12 @@ AGPL-3.0-or-later (this node only; detection models keep their
 own licences)
 
 ## Changelog
+
+### 0.3.0 (2026-12-30)
+
+- Added Text Join: five text blocks joined into one prompt, with a
+  selectable separator (comma / newline / space / none); empty
+  blocks are skipped
 
 ### 0.2.1 (2026-12-30)
 
@@ -229,6 +236,13 @@ Type one prompt per line. Each run outputs the next line, with its index.
 it jumps to that line on the next run. Enable `loop` to repeat from
 the first line after the last one. Switch `reset` on to jump back to
 `start_line`.
+
+## Text Join
+
+Write a prompt in up to five separate text blocks (`text_1` to
+`text_5`) and join them into a single `prompt` output. Empty blocks
+are skipped. `separator` chooses how blocks are joined: `comma`,
+`newline` (default), `space`, or `none`.
 
 ## License
 
