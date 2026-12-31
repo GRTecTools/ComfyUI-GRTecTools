@@ -116,6 +116,10 @@ own licences)
 
 ## Changelog
 
+### 0.4.2 (2026-12-31)
+
+- Text Note: links now open in a new tab without navigating the ComfyUI tab (no "leave this page?" dialog)
+
 ### 0.4.1 (2026-12-31)
 
 - Text Note: `<https://...>` autolinks and bare URLs in Markdown now render as links, including next to Japanese text

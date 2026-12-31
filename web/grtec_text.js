@@ -230,6 +230,18 @@ function setupNote(node) {
         render();
     };
 
+    // Open note links in a new tab ourselves. Letting the anchor navigate
+    // normally can move the ComfyUI tab itself and trigger the browser's
+    // "leave this page?" dialog.
+    container.addEventListener("click", (event) => {
+        const anchor = event.target.closest("a[href]");
+        if (!anchor) return;
+        const href = anchor.getAttribute("href") || "";
+        if (!/^(https?:|mailto:)/i.test(href)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.open(href, "_blank", "noopener,noreferrer");
+    });
     container.addEventListener("dblclick", (event) => {
         if (editing || event.target.closest("a")) return;
         event.preventDefault();
