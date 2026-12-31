@@ -6,6 +6,9 @@ GRTec nodes for ComfyUI.
 - **LM Studio LLM Prompt 2D / 3D** — Krea 2 prompts from a short instruction via local LM Studio
 - **Sequential Prompt** — output prompts one line at a time
 - **Text Join** — join five text blocks into one prompt
+- **Text Input** — type text and output it as STRING
+- **Text Display** — display STRING/TEXT input on the node
+- **Text Note** — a note rendered as text, Markdown, or HTML
 
 ## Mosaic
 
@@ -112,6 +115,12 @@ AGPL-3.0-or-later (this node only; detection models keep their
 own licences)
 
 ## Changelog
+
+### 0.4.0 (2026-12-31)
+
+- Added Text Input: a multiline text box that outputs its text unchanged as STRING
+- Added Text Display: one input pin accepting both STRING and TEXT, shown on the node and passed through as STRING
+- Added Text Note: a workflow note with a rendered preview (double-click to edit); plain text, Markdown, and HTML are supported, with auto format detection and HTML sanitization
 
 ### 0.3.2 (2026-12-30)
 
@@ -259,6 +268,31 @@ Write a prompt in up to five separate text blocks (`text_1` to
 `text_5`) and join them into a single `prompt` output. Empty blocks
 are skipped. `separator` chooses how blocks are joined: `comma`,
 `newline` (default), `space`, or `none`.
+
+## Text Input
+
+Type text in the multiline box and output it unchanged as a STRING
+`text`. Nothing is trimmed: leading/trailing spaces and newlines are
+kept exactly as typed.
+
+## Text Display
+
+Connect a STRING or TEXT output to the single `text` input pin; the
+value is shown on the node after the workflow runs and passed through
+unchanged as a STRING `text` output, so the node can sit in the middle
+of a wire to inspect what flows through it.
+
+## Text Note
+
+A note for the workflow, shown as a rendered preview. Double-click
+the preview to edit, then press Ctrl+Enter, Esc, or the preview
+button to go back. Plain text, Markdown (headings, lists, quotes,
+code, tables, links, images), and HTML are supported. The `format`
+selector defaults to `auto`, which detects the format from the
+content; the detected format is shown as a small badge on the
+preview. HTML is sanitized to an allowlist of tags and attributes:
+scripts, event handlers, and `javascript:` links are removed, so
+opening someone else's workflow cannot run code through a note.
 
 ## License
 
