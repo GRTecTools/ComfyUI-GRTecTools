@@ -116,6 +116,12 @@ own licences)
 
 ## Changelog
 
+### 0.4.1 (2026-12-31)
+
+- Text Note: `<https://...>` autolinks and bare URLs in Markdown now render as links, including next to Japanese text
+- Text Note: underscores inside words (e.g. file names) are no longer treated as italic markers
+- Text Note: Markdown rendering fixes from a full audit — nested/task/loose lists with start numbers, link titles and reference links, linked images, raw HTML and entities in Markdown, tables without outer pipes with alignment, tilde/longer code fences, setext headings, and auto-detection of list-only or link-only notes
+
 ### 0.4.0 (2026-12-31)
 
 - Added Text Input: a multiline text box that outputs its text unchanged as STRING

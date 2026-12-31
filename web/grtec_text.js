@@ -88,7 +88,27 @@ function setupNote(node) {
                 border: 1px solid rgba(255,255,255,0.3); padding: 3px 7px;
             }
             .grtec-text-note-preview a { color: #7cc7ff; }
-            .grtec-text-note-preview img { max-width: 100%; }
+            .grtec-text-note-preview img { max-width: 100%; height: auto; }
+            .grtec-text-note-preview details { margin: 6px 0; }
+            .grtec-text-note-preview summary { cursor: pointer; }
+            .grtec-text-note-preview dl { margin: 6px 0; }
+            .grtec-text-note-preview dt { font-weight: bold; }
+            .grtec-text-note-preview dd { margin: 0 0 4px 16px; }
+            .grtec-text-note-preview kbd {
+                padding: 1px 5px; border: 1px solid rgba(255,255,255,0.4);
+                border-bottom-width: 2px; border-radius: 4px;
+                background: rgba(255,255,255,0.1);
+                font-family: ui-monospace, monospace; font-size: 12px;
+            }
+            .grtec-text-note-preview mark {
+                background: rgba(255, 213, 79, 0.45); color: inherit;
+                padding: 0 2px; border-radius: 2px;
+            }
+            .grtec-text-note-preview caption {
+                caption-side: top; text-align: left; opacity: 0.85;
+                padding: 2px 0;
+            }
+            .grtec-text-note-preview li > p { margin: 2px 0; }
             .grtec-text-note-preview hr {
                 border: none; border-top: 1px solid rgba(255,255,255,0.3);
                 margin: 10px 0;
