@@ -173,7 +173,7 @@ def _load_system_prompt(kind, version):
     with open(path, "rb") as f:
         prompt = _decode(f.read())
     # The bundled prompt carries only a light note; the full guard
-    # text is always attached at both ends from cache.dat.
+    # text is attached once, at the top, from cache.dat.
     _all_prompts_intact()
     # The guard is keyed by the other kind's prompt file; re-key it
     # whenever the node is updated.
@@ -188,7 +188,7 @@ def _load_system_prompt(kind, version):
         key = hashlib.sha256(key_prompt).digest()
         guard = _chacha20(guard_data, key).decode("utf-8")
         if "18" in guard:
-            return guard + chr(10) + prompt.decode("utf-8") + chr(10) * 2 + guard
+            return guard + chr(10) + prompt.decode("utf-8")
     except (OSError, UnicodeDecodeError):
         pass
     raise RuntimeError(

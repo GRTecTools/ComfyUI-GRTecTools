@@ -116,6 +116,10 @@ own licences)
 
 ## Changelog
 
+### 0.4.3 (2027-01-01)
+
+- LM Studio LLM Prompt: the bundled guard text is now attached once instead of at both ends of the system prompt, so short inputs such as "boy" no longer collapse into scenery with the NSFW safeguard on
+
 ### 0.4.2 (2026-12-31)
 
 - Text Note: links now open in a new tab without navigating the ComfyUI tab (no "leave this page?" dialog)
