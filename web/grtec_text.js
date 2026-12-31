@@ -51,7 +51,7 @@ function setupNote(node) {
     const container = document.createElement("div");
     baseStyle(container);
     container.className = "grtec-text-note-preview";
-    container.title = "ダブルクリックで編集";
+    container.title = "Double-click to edit";
     container.innerHTML = `
         <style>
             .grtec-text-note-preview [hidden] { display: none !important; }
@@ -150,10 +150,10 @@ function setupNote(node) {
                     <option value="markdown">markdown</option>
                     <option value="html">html</option>
                 </select>
-                <button type="button" class="grtec-text-note-done">プレビュー</button>
+                <button type="button" class="grtec-text-note-done">Preview</button>
             </div>
             <textarea spellcheck="false"></textarea>
-            <div class="grtec-text-note-hint">Ctrl+Enter / Esc でプレビューへ</div>
+            <div class="grtec-text-note-hint">Ctrl+Enter / Esc to preview</div>
         </div>`;
     const badge = container.querySelector(".grtec-text-note-format");
     const body = container.querySelector(".grtec-text-note-body");

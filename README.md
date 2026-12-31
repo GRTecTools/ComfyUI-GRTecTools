@@ -116,6 +116,10 @@ own licences)
 
 ## Changelog
 
+### 0.4.4 (2027-01-01)
+
+- Text Note: editor UI text is now in English (Preview button, shortcut hint, and hover title)
+
 ### 0.4.3 (2027-01-01)
 
 - LM Studio LLM Prompt: the bundled guard text is now attached once instead of at both ends of the system prompt, so short inputs such as "boy" no longer collapse into scenery with the NSFW safeguard on
