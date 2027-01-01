@@ -116,6 +116,10 @@ own licences)
 
 ## Changelog
 
+### 0.4.5 (2027-01-01)
+
+- Sequential Prompt: multiple nodes in one workflow now advance independently (state is kept per node)
+
 ### 0.4.4 (2027-01-01)
 
 - Text Note: editor UI text is now in English (Preview button, shortcut hint, and hover title)
